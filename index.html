@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jeyfero™ · Portafolio · Contáctame</title>
-  <meta name="description" content="Accesos oficiales de Jeyfero™ · Bogotá, Colombia. Modelo, actor y productor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --blue: #0044ff;
+      --blue-glow: rgba(0, 68, 255, 0.55);
       --purple: #7c3aed;
-      --bg-dark: #050509;
-      --glass-bg: rgba(10, 10, 18, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.12);
+      --purple-glow: rgba(124, 58, 237, 0.55);
+      --glass-bg: rgba(10, 12, 22, 0.52);
+      --glass-border: rgba(255, 255, 255, 0.14);
       --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.68);
+      --text-muted: rgba(255, 255, 255, 0.7);
     }
 
     * {
@@ -25,112 +28,111 @@
     html, body {
       width: 100%;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
+      background-color: #05050a;
       color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Video de fondo a pantalla completa */
-    .video-bg {
+    /* Fondo de video a pantalla completa */
+    #bg-video {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
       object-fit: cover;
       z-index: 0;
       pointer-events: none;
     }
 
     /* Atmósfera degradada: azul eléctrico arriba, morado abajo */
-    .atmosphere {
+    .atmosphere-overlay {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(0, 68, 255, 0.42) 0%, transparent 72%),
-        radial-gradient(ellipse 90% 55% at 50% 100%, rgba(124, 58, 237, 0.45) 0%, transparent 72%),
-        linear-gradient(180deg, rgba(0, 14, 48, 0.52) 0%, rgba(8, 6, 16, 0.62) 50%, rgba(28, 6, 48, 0.62) 100%);
-    }
-
-    /* Único sticker flotante transparente estilo DVD bouncing */
-    #floating-sticker {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: clamp(72px, 12vw, 118px);
-      height: auto;
-      background: transparent;
-      border: none;
-      padding: 0;
-      margin: 0;
-      pointer-events: none;
-      z-index: 3;
-      will-change: transform;
-      user-select: none;
-    }
-
-    #floating-sticker img {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: transparent;
-      border: none;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+        linear-gradient(
+          180deg,
+          rgba(0, 68, 255, 0.42) 0%,
+          rgba(5, 6, 15, 0.58) 50%,
+          rgba(124, 58, 237, 0.46) 100%
+        ),
+        radial-gradient(circle at 50% 0%, rgba(0, 68, 255, 0.35), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.38), transparent 55%);
+      backdrop-filter: blur(2px);
     }
 
     /* Contenedor principal */
-    .container {
+    .page-wrapper {
       position: relative;
       z-index: 2;
       min-height: 100vh;
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 56px 20px 40px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
+      padding: 56px 20px 44px;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 28px;
     }
 
-    /* Encabezado limpio */
-    .header {
+    /* Encabezado limpio sin avatar ni stickers */
+    .hub-header {
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      width: 100%;
+      user-select: none;
     }
 
-    .brand {
-      font-size: clamp(2.6rem, 8vw, 3.6rem);
-      font-weight: 900;
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 11vw, 4rem);
+      font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--text-main);
-      text-shadow: 0 4px 28px rgba(0, 68, 255, 0.45);
+      line-height: 1.02;
+      color: #ffffff;
+      text-shadow:
+        0 4px 24px rgba(0, 68, 255, 0.45),
+        0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
-    .subtitle {
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.88);
+    .brand-title .tm {
+      font-size: 0.38em;
+      vertical-align: super;
+      margin-left: 2px;
+      font-weight: 700;
+      opacity: 0.92;
     }
 
-    .role {
-      font-size: 0.78rem;
+    .subtitle-primary {
+      margin-top: 10px;
+      font-size: 0.98rem;
       font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
 
-    /* Lista de enlaces */
-    .links {
+    .subtitle-secondary {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Lista de botones / enlaces */
+    .links-list {
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -144,80 +146,88 @@
       gap: 16px;
       width: 100%;
       padding: 16px 20px;
-      border-radius: 16px;
-      text-decoration: none;
-      color: var(--text-main);
+      border-radius: 18px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
+      text-decoration: none;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.35s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* Resplandor en esquinas opuestas (azul eléctrico / morado) al pasar el mouse */
+    /* Capa de resplandor en esquinas opuestas (azul eléctrico + morado) */
     .link-card::before {
-      content: "";
+      content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 0% 0%, rgba(0, 68, 255, 0.55) 0%, transparent 55%),
-        radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.55) 0%, transparent 55%);
+      border-radius: inherit;
       opacity: 0;
-      transition: opacity 0.35s ease;
       pointer-events: none;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(0, 68, 255, 0.65) 0%, transparent 52%),
+        radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.65) 0%, transparent 52%);
+      transition: opacity 0.3s ease;
       z-index: 0;
     }
 
-    .link-card:hover {
+    .link-card:hover,
+    .link-card:focus-visible {
       transform: translateY(-2px);
-      border-color: rgba(120, 150, 255, 0.55);
+      background: rgba(14, 16, 30, 0.72);
+      border-color: rgba(255, 255, 255, 0.32);
       box-shadow:
-        -6px -6px 24px rgba(0, 68, 255, 0.28),
-        6px 6px 24px rgba(124, 58, 237, 0.28);
+        -10px -8px 26px -6px rgba(0, 68, 255, 0.55),
+        10px 8px 26px -6px rgba(124, 58, 237, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+      outline: none;
     }
 
-    .link-card:hover::before {
+    .link-card:hover::before,
+    .link-card:focus-visible::before {
       opacity: 1;
-      animation: glowPulse 2.4s ease-in-out infinite alternate;
+      animation: cornerGlowShift 2.8s ease-in-out infinite alternate;
     }
 
-    @keyframes glowPulse {
+    @keyframes cornerGlowShift {
       0% {
         background:
-          radial-gradient(circle at 0% 0%, rgba(0, 68, 255, 0.65) 0%, transparent 58%),
-          radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.65) 0%, transparent 58%);
+          radial-gradient(circle at 0% 0%, rgba(0, 68, 255, 0.72) 0%, transparent 54%),
+          radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.72) 0%, transparent 54%);
       }
       100% {
         background:
-          radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.65) 0%, transparent 58%),
-          radial-gradient(circle at 0% 100%, rgba(0, 68, 255, 0.65) 0%, transparent 58%);
+          radial-gradient(circle at 100% 0%, rgba(0, 68, 255, 0.72) 0%, transparent 54%),
+          radial-gradient(circle at 0% 100%, rgba(124, 58, 237, 0.72) 0%, transparent 54%);
       }
     }
 
-    .icon-wrap,
+    .link-icon,
     .link-text,
-    .arrow {
+    .link-arrow {
       position: relative;
       z-index: 1;
     }
 
-    .icon-wrap {
+    .link-icon {
       width: 42px;
       height: 42px;
       flex-shrink: 0;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
 
-    .icon-wrap svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
+    .link-icon svg {
+      width: 21px;
+      height: 21px;
+      display: block;
     }
 
     .link-text {
@@ -229,70 +239,250 @@
     }
 
     .link-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #ffffff;
     }
 
     .link-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.79rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.72);
     }
 
-    .arrow {
-      opacity: 0.6;
+    .link-arrow {
+      opacity: 0.55;
       transition: transform 0.25s ease, opacity 0.25s ease;
-      font-size: 1.1rem;
     }
 
-    .link-card:hover .arrow {
+    .link-card:hover .link-arrow {
       opacity: 1;
       transform: translateX(3px);
     }
 
     /* Pie de página minimalista */
-    .footer {
+    .hub-footer {
       margin-top: 12px;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
       text-align: center;
+      font-size: 0.74rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+    }
+
+    /* Único sticker flotante totalmente transparente (estilo DVD bouncing) */
+    #floating-sticker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 96px;
+      height: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      pointer-events: none;
+      z-index: 10;
+      will-change: transform;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    #floating-sticker img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: transparent;
+      border: none;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    @media (max-width: 480px) {
+      .page-wrapper {
+        padding: 44px 16px 36px;
+      }
+
+      .link-card {
+        padding: 14px 16px;
+        gap: 14px;
+      }
+
+      #floating-sticker {
+        width: 78px;
+      }
     }
   </style>
 </head>
 <body>
   <!-- Video de fondo -->
-  <video class="video-bg" autoplay muted loop playsinline src="media/hero/fondo-inicio.mp4.mp4"></video>
+  <video id="bg-video" autoplay muted loop playsinline src="media/hero/fondo-inicio.mp4.mp4"></video>
 
-  <!-- Atmósfera degradada -->
-  <div class="atmosphere"></div>
+  <!-- Degradado atmosférico azul eléctrico / morado -->
+  <div class="atmosphere-overlay" aria-hidden="true"></div>
 
-  <!-- Único sticker flotante transparente -->
+  <!-- Único sticker flotante rebotando -->
   <div id="floating-sticker" aria-hidden="true">
     <img src="media/3d/sticker-02-feliz.png.png" alt="" />
   </div>
 
   <!-- Contenido principal -->
-  <main class="container">
-    <header class="header">
-      <h1 class="brand">Jeyfero™</h1>
-      <p class="subtitle">Accesos oficiales · Bogotá, Colombia</p>
-      <p class="role">Modelo, actor y productor</p>
-    </header>
+  <main class="page-wrapper">
+    <div class="hub-container">
+      <header class="hub-header">
+        <h1 class="brand-title">Jeyfero<span class="tm">™</span></h1>
+        <p class="subtitle-primary">Accesos oficiales · Bogotá, Colombia</p>
+        <p class="subtitle-secondary">Modelo, actor y productor</p>
+      </header>
 
-    <nav class="links" aria-label="Enlaces oficiales de Jeyfero™">
-      <a class="link-card" href="https://jeyfero.netlify.app/" target="_blank" rel="noopener noreferrer">
-        <span class="icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.93 9h-3.17a15.2 15.2 0 0 0-1.18-4.78A8.03 8.03 0 0 1 18.93 11zM12 4.04c.95 1.18 1.66 3.01 1.94 6.96h-3.88c.28-3.95.99-5.78 1.94-6.96zM9.42 6.22A15.2 15.2 0 0 0 8.24 11H5.07a8.03 8.03 0 0 1 4.35-4.78zM5.07 13h3.17a15.2 15.2 0 0 0 1.18 4.78A8.03 8.03 0 0 1 5.07 13zM12 19.96c-.95-1.18-1.66-3.01-1.94-6.96h3.88c-.28 3.95-.99 5.78-1.94 6.96zm2.58-2.18A15.2 15.2 0 0 0 15.76 13h3.17a8.03 8.03 0 0 1-4.35 4.78z"/></svg>
-        </span>
-        <span class="link-text">
-          <span class="link-title">Sitio web</span>
-          <span class="link-desc">Portafolio y manifiesto</span>
-        </span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+      <nav class="links-list" aria-label="Enlaces oficiales de Jeyfero™">
+        <!-- Sitio web principal -->
+        <a class="link-card" href="https://jeyfero.netlify.app/" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Sitio web</span>
+            <span class="link-desc">Portafolio y manifiesto</span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </a>
 
-      <a class="link-card" href="https://www.instagram.com/Jeyfero" target="_blank" rel="noopener noreferrer">
-        <span class="icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5
+        <!-- Instagram -->
+        <a class="link-card" href="https://www.instagram.com/Jeyfero" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Instagram</span>
+            <span class="link-desc">Editorial y día a día</span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </a>
+
+        <!-- TikTok -->
+        <a class="link-card" href="https://www.tiktok.com/@jeyfero" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">TikTok</span>
+            <span class="link-desc">Videos cortos y detrás de cámara</span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </a>
+
+        <!-- YouTube -->
+        <a class="link-card" href="https://www.youtube.com/channel/UCKf-2zWvi56zImXKnRhbTpg" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">YouTube</span>
+            <span class="link-desc">Producciones y visuales</span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </a>
+
+        <!-- Correo / Gmail -->
+        <a class="link-card" href="mailto:jeyfer.studio@gmail.com">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">Correo</span>
+            <span class="link-desc">Contacto directo y proyectos</span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </a>
+      </nav>
+
+      <footer class="hub-footer">
+        © 2027 Jeyfero™ · Todos los derechos reservados
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const sticker = document.getElementById('floating-sticker');
+      if (!sticker) return;
+
+      let x = 24;
+      let y = 24;
+      let vx = 1.15;
+      let vy = 0.95;
+
+      function animate() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const rect = sticker.getBoundingClientRect();
+        const maxX = Math.max(0, vw - rect.width);
+        const maxY = Math.max(0, vh - rect.height);
+
+        x += vx;
+        y += vy;
+
+        if (x <= 0) {
+          x = 0;
+          vx = Math.abs(vx);
+        } else if (x >= maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+        }
+
+        if (y <= 0) {
+          y = 0;
+          vy = Math.abs(vy);
+        } else if (y >= maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+        }
+
+        sticker.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
